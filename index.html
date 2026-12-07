@@ -10,41 +10,41 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'accent': '#DDBEA9',
-        'light-primary': '#465331',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#303C1C',
-        'light-on-primary-container': '#D9E8BB',
-        'light-secondary': '#715A48',
+        'accent': '#F2C14E',
+        'light-primary': '#F2C14E',
+        'light-on-primary': '#1E1E22',
+        'light-primary-container': '#3E364A',
+        'light-on-primary-container': '#F5F2EB',
+        'light-secondary': '#584969',
         'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#F3E3D8',
-        'light-on-secondary-container': '#402C1E',
-        'light-tertiary': '#4A2F44',
+        'light-secondary-container': '#4A3F57',
+        'light-on-secondary-container': '#EDE8F2',
+        'light-tertiary': '#6B5B7B',
         'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#63455C',
-        'light-on-tertiary-container': '#DCB5D0',
+        'light-tertiary-container': '#544663',
+        'light-on-tertiary-container': '#EDE8F2',
         'light-error': '#BA1A1A',
         'light-on-error': '#FFFFFF',
         'light-error-container': '#FFDAD6',
         'light-on-error-container': '#93000A',
-        'light-background': '#F5EDE4',
-        'light-on-background': '#1B1C19',
-        'light-surface': '#FBF9F4',
-        'light-surface-dim': '#E0C1AB',
-        'light-surface-bright': '#FBF9F4',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F6EDE6',
-        'light-surface-container': '#EAD9C9',
-        'light-surface-container-high': '#E8CFC0',
-        'light-surface-container-highest': '#D2B099',
-        'light-on-surface': '#1B1C19',
-        'light-surface-variant': '#F3E3D8',
-        'light-on-surface-variant': '#402C1E',
-        'light-outline': '#715A48',
-        'light-outline-variant': '#C3A691',
-        'light-inverse-surface': '#30312D',
-        'light-inverse-on-surface': '#F3F1EB',
-        'light-inverse-primary': '#BDCCA1',
+        'light-background': '#2B2B2E',
+        'light-on-background': '#F5F2EB',
+        'light-surface': '#333337',
+        'light-surface-dim': '#222225',
+        'light-surface-bright': '#3D3D42',
+        'light-surface-container-lowest': '#252528',
+        'light-surface-container-low': '#2F2F33',
+        'light-surface-container': '#3A3A3F',
+        'light-surface-container-high': '#44444A',
+        'light-surface-container-highest': '#505058',
+        'light-on-surface': '#F5F2EB',
+        'light-surface-variant': '#3E3B45',
+        'light-on-surface-variant': '#C9C3D0',
+        'light-outline': '#8A7B99',
+        'light-outline-variant': '#4D4856',
+        'light-inverse-surface': '#F5F2EB',
+        'light-inverse-on-surface': '#2B2B2E',
+        'light-inverse-primary': '#F2C14E',
       },
       borderRadius: {
         'none': '0px',
@@ -135,12 +135,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .group.is-playing .reel-video {
       opacity: 1;
     }
+    .accordion-panel {
+      flex: 1 1 0%;
+      transition: flex-grow 350ms cubic-bezier(0.2, 0, 0, 1), border-color 200ms ease-out;
+    }
+    .accordion-panel.is-active {
+      flex-grow: 6;
+    }
+    .accordion-panel .accordion-meta {
+      opacity: 0;
+      transition: opacity 200ms ease-out;
+    }
+    .accordion-panel.is-active .accordion-meta {
+      opacity: 1;
+      transition-delay: 120ms;
+    }
+    .accordion-panel .accordion-collapsed-label {
+      opacity: 1;
+      transition: opacity 150ms ease-out;
+    }
+    .accordion-panel.is-active .accordion-collapsed-label {
+      opacity: 0;
+      pointer-events: none;
+    }
     .organic-canvas {
       background:
-        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
-        radial-gradient(circle at 86% 24%, rgba(255, 252, 248, 0.6) 0%, transparent 42%),
-        radial-gradient(circle at 48% 82%, rgba(221, 190, 169, 0.35) 0%, transparent 50%),
-        linear-gradient(135deg, #F6EFE7 0%, #EFE2D5 52%, #E5CEBA 100%);
+        radial-gradient(circle at 12% 18%, rgba(107, 91, 123, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 84% 20%, rgba(242, 193, 78, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 48% 82%, rgba(107, 91, 123, 0.16) 0%, transparent 50%),
+        linear-gradient(135deg, #2B2B2E 0%, #262629 52%, #212124 100%);
     }
   </style>
 </head>
@@ -148,42 +171,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Soft Organic Background Waves & Botanical Shadow Accents -->
   <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
-    <svg viewBox="0 0 1440 960" fill="none" class="w-full h-full opacity-55" preserveAspectRatio="none">
-      <path d="M-80 180 C 180 60, 420 260, 720 140 C 1020 20, 1240 240, 1520 120" stroke="#D2B099" stroke-width="1" opacity="0.45"></path>
-      <path d="M560 -20 C 780 280, 520 640, 820 980" stroke="#D2B099" stroke-width="1" opacity="0.35"></path>
-      <ellipse cx="1280" cy="920" rx="460" ry="180" fill="#DDBEA9" opacity="0.32"></ellipse>
-      <ellipse cx="140" cy="860" rx="340" ry="150" fill="#FBF9F4" opacity="0.45"></ellipse>
+    <svg viewBox="0 0 1440 960" fill="none" class="w-full h-full opacity-60" preserveAspectRatio="none">
+      <path d="M-80 180 C 180 60, 420 260, 720 140 C 1020 20, 1240 240, 1520 120" stroke="#F2C14E" stroke-width="1" opacity="0.28"></path>
+      <path d="M560 -20 C 780 280, 520 640, 820 980" stroke="#6B5B7B" stroke-width="1" opacity="0.4"></path>
+      <ellipse cx="1280" cy="920" rx="460" ry="180" fill="#6B5B7B" opacity="0.14"></ellipse>
+      <ellipse cx="140" cy="860" rx="340" ry="150" fill="#F2C14E" opacity="0.1"></ellipse>
     </svg>
     <!-- Sunlit Botanical Leaf Shadow -->
     <svg viewBox="0 0 320 420" fill="none" class="hidden lg:block absolute left-[35%] top-[6%] w-72 h-96 opacity-[0.14] blur-md -rotate-12">
-      <path d="M160 400 C 155 280, 145 160, 120 20" stroke="#465331" stroke-width="6" stroke-linecap="round"></path>
-      <ellipse cx="95" cy="90" rx="48" ry="18" transform="rotate(-35 95 90)" fill="#465331"></ellipse>
-      <ellipse cx="185" cy="120" rx="52" ry="19" transform="rotate(28 185 120)" fill="#465331"></ellipse>
-      <ellipse cx="105" cy="175" rx="58" ry="20" transform="rotate(-30 105 175)" fill="#465331"></ellipse>
-      <ellipse cx="195" cy="215" rx="54" ry="19" transform="rotate(32 195 215)" fill="#465331"></ellipse>
-      <ellipse cx="115" cy="265" rx="50" ry="18" transform="rotate(-25 115 265)" fill="#465331"></ellipse>
-      <ellipse cx="190" cy="300" rx="46" ry="16" transform="rotate(30 190 300)" fill="#465331"></ellipse>
+      <path d="M160 400 C 155 280, 145 160, 120 20" stroke="#6B5B7B" stroke-width="6" stroke-linecap="round"></path>
+      <ellipse cx="95" cy="90" rx="48" ry="18" transform="rotate(-35 95 90)" fill="#6B5B7B"></ellipse>
+      <ellipse cx="185" cy="120" rx="52" ry="19" transform="rotate(28 185 120)" fill="#6B5B7B"></ellipse>
+      <ellipse cx="105" cy="175" rx="58" ry="20" transform="rotate(-30 105 175)" fill="#6B5B7B"></ellipse>
+      <ellipse cx="195" cy="215" rx="54" ry="19" transform="rotate(32 195 215)" fill="#6B5B7B"></ellipse>
+      <ellipse cx="115" cy="265" rx="50" ry="18" transform="rotate(-25 115 265)" fill="#6B5B7B"></ellipse>
+      <ellipse cx="190" cy="300" rx="46" ry="16" transform="rotate(30 190 300)" fill="#6B5B7B"></ellipse>
     </svg>
   </div>
 
   <!-- Top Navigation Bar -->
   <header class="relative z-20 max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin pt-gutter-md pb-gutter-xs flex items-center justify-between gap-gutter-md">
     <a href="#" class="inline-flex items-center gap-gutter-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
-      <span class="text-lg leading-none text-light-on-surface">✦</span>
+      <span class="text-lg leading-none text-light-primary">✦</span>
       <span class="font-headline text-lg tracking-tight">Vikas Baghel</span>
-    </a>
-
-    <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xs font-body text-body-md">
-      <a href="#" class="px-gutter-md py-1.5 rounded-full bg-light-surface-container text-light-on-surface font-medium">Home</a>
-      <a href="#work" class="px-gutter-md py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Work</a>
-      <a href="../screens/reel-video-player/Reel%20Video%20Player.html" class="px-gutter-md py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Reels Player</a>
-      <a href="#about" class="px-gutter-md py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">About</a>
-      <a href="#contact" class="px-gutter-md py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Contact</a>
-    </nav>
-
-    <a href="mailto:vikasbaghel7070@gmail.com" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm uppercase tracking-widest transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
-      <span>Let&#39;s Connect</span>
-      <span aria-hidden="true">→</span>
     </a>
   </header>
 
@@ -194,9 +204,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <section id="about" class="lg:col-span-6 flex flex-col justify-between gap-gutter-md">
 
       <!-- Creative Portfolio Badge -->
-      <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-light-surface/80 border border-light-outline-variant/60 backdrop-blur-sm">
-        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-        <span class="font-body text-body-sm text-light-on-surface-variant tracking-wide">Creative Portfolio</span>
+      <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-light-surface/85 border border-accent/45 backdrop-blur-sm">
+        <span class="w-2 h-2 rounded-full bg-accent"></span>
+        <span class="font-body text-body-sm text-accent tracking-wide">Creative Portfolio</span>
       </div>
 
       <!-- Editorial Headline + Subtitle -->
@@ -206,7 +216,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="block">Collaborations</span>
           <span class="block italic text-light-primary relative inline-block">
             with Brands
-            <svg aria-hidden="true" viewBox="0 0 220 14" fill="none" class="w-44 h-3 mt-0.5 text-light-primary/60">
+            <svg aria-hidden="true" viewBox="0 0 220 14" fill="none" class="w-44 h-3 mt-0.5 text-light-primary/80">
               <path d="M2 9 C 60 2, 140 2, 218 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
             </svg>
           </span>
@@ -216,33 +226,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </p>
       </div>
 
-      <!-- Olive Green Creator Contact Card -->
-      <div id="contact" class="rounded-lg bg-light-primary text-light-on-primary p-gutter-md shadow-md border border-light-primary-container/40 flex flex-col sm:flex-row items-start sm:items-center gap-gutter-md">
+      <!-- Dusty Purple Creator Contact Card -->
+      <div id="contact" class="rounded-lg bg-light-secondary text-light-on-secondary p-gutter-md shadow-md border border-accent/40 flex flex-col sm:flex-row items-start sm:items-center gap-gutter-md">
         <!-- Circular Avatar with Online Dot -->
         <div class="relative shrink-0">
-          <div class="w-16 h-16 lg:w-20 lg:h-20 rounded-full overflow-hidden border-2 border-accent/60 shadow-sm bg-light-surface">
-            <img src="./images/vikas-portrait.png" alt="Vikas Baghel portrait" class="w-full h-full object-cover rounded-full scale-110" style="object-position: center 30%;" onerror="this.style.backgroundColor='#FBF9F4'; console.warn('Failed to load image:', this.getAttribute('src'));">
+          <div class="w-16 h-16 lg:w-20 lg:h-20 rounded-full overflow-hidden border-2 border-accent shadow-sm bg-light-surface">
+            <img src="./images/vikas-portrait.png" alt="Vikas Baghel portrait" class="w-full h-full object-cover rounded-full scale-110" style="object-position: center 30%;" onerror="this.style.backgroundColor=&#39;#333337&#39;; console.warn(&#39;Failed to load image:&#39;, this.getAttribute(&#39;src&#39;));">
           </div>
-          <span aria-hidden="true" class="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-light-primary"></span>
+          <span aria-hidden="true" class="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-accent border-2 border-light-secondary"></span>
         </div>
 
         <!-- Creator Info & Contact Links -->
         <div class="flex-1 min-w-0 w-full flex flex-col gap-gutter-xs">
           <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
             <div>
-              <h2 class="font-headline text-headline-sm text-light-on-primary leading-tight">Vikas Baghel</h2>
+              <h2 class="font-headline text-headline-sm text-light-on-secondary leading-tight">Vikas Baghel</h2>
               <p class="font-label text-label-sm uppercase tracking-widest text-accent mt-0.5">AI Gen Ads, Performance Marketing and Social Media Manager</p>
             </div>
-            <a href="mailto:vikasbaghel7070@gmail.com" class="inline-flex items-center justify-center px-gutter-md py-1.5 rounded-full border border-accent/70 text-light-on-primary font-label text-label-sm uppercase tracking-wider hover:bg-accent hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent shrink-0">
+            <button type="button" onclick="openAboutModal()" class="inline-flex items-center justify-center px-gutter-md py-1.5 rounded-full bg-accent border border-accent text-light-on-primary font-label text-label-sm font-medium uppercase tracking-wider hover:bg-light-surface hover:text-accent transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent shrink-0">
               Get in Touch
-            </a>
+            </button>
           </div>
-          <p class="font-body text-body-sm text-light-on-primary/90 text-pretty">
+          <p class="font-body text-body-sm text-light-on-secondary/90 text-pretty">
             AI Gen Ads creator with paid media experience in Meta Ads, Google Ads and GA4.
           </p>
-          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-sm gap-y-1 pt-0.5 font-body text-body-sm text-light-on-primary/90">
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-sm gap-y-1 pt-0.5 font-body text-body-sm text-light-on-secondary/90">
             <li class="min-w-0">
-              <a href="mailto:vikasbaghel7070@gmail.com" class="inline-flex items-center gap-1.5 max-w-full hover:text-accent transition-colors duration-state-change">
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;cc=vikasbaghel7070@gmail.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 max-w-full hover:text-accent transition-colors duration-state-change">
                 <span class="material-symbols-outlined text-body-md text-accent shrink-0">mail</span>
                 <span class="truncate">vikasbaghel7070@gmail.com</span>
               </a>
@@ -270,9 +280,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- Featured Work Banner (Click to open Lightbox) -->
-      <button type="button" onclick="openImageLightbox('./images/nike-sneakers-email.png', 'Nike sneakers launch email creative featuring Dunk, Air Force 1 and Air Jordan 1')" aria-label="Featured work: Nike sneakers launch email creative" class="w-full text-left rounded-md border border-light-outline-variant/60 bg-light-surface/80 p-2 shadow-sm cursor-zoom-in transition-all duration-surface-enter ease-surface-enter hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary flex flex-col sm:flex-row items-center gap-gutter-md">
-        <div class="w-full sm:w-56 aspect-[3/1] shrink-0 rounded-sm overflow-hidden border border-light-outline-variant/40 bg-light-surface-container-lowest">
-          <img src="./images/nike-sneakers-email.png" alt="Nike sneakers launch email creative featuring Dunk, Air Force 1 and Air Jordan 1" class="w-full h-full object-cover block" onerror="this.style.backgroundColor='#FBF9F4'; console.warn('Failed to load image:', this.getAttribute('src'));">
+      <button type="button" onclick="openImageLightbox(&#39;./images/nike-sneakers-email.png&#39;, &#39;Nike sneakers launch email creative featuring Dunk, Air Force 1 and Air Jordan 1&#39;)" aria-label="Featured work: Nike sneakers launch email creative" class="w-full text-left rounded-md border border-accent/40 bg-light-surface/85 p-2 shadow-sm cursor-zoom-in transition-all duration-surface-enter ease-surface-enter hover:-translate-y-0.5 hover:shadow-md hover:border-accent/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary flex flex-col sm:flex-row items-center gap-gutter-md">
+        <div class="w-full sm:w-56 aspect-[3/1] shrink-0 rounded-sm overflow-hidden border border-accent/35 bg-light-surface-container-lowest">
+          <img src="./images/nike-sneakers-email.png" alt="Nike sneakers launch email creative featuring Dunk, Air Force 1 and Air Jordan 1" class="w-full h-full object-cover block" onerror="this.style.backgroundColor=&#39;#FBF9F4&#39;; console.warn(&#39;Failed to load image:&#39;, this.getAttribute(&#39;src&#39;));">
         </div>
         <div class="flex-1 min-w-0 flex flex-col gap-0.5">
           <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary font-medium">FEATURED WORK</span>
@@ -286,20 +296,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex flex-col gap-gutter-sm">
         <div class="flex items-center gap-gutter-md">
           <h3 class="font-headline text-title-md text-light-on-surface shrink-0">Trusted by amazing clients</h3>
-          <div class="h-px flex-1 bg-light-outline-variant/60"></div>
+          <div class="h-px flex-1 bg-accent/40"></div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
 
           <!-- Client Card 1 -->
           <!-- COMPONENT: card-elevated -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface/90 border border-light-outline-variant/40 shadow-sm overflow-hidden flex flex-col h-full">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface/90 border border-accent/25 shadow-sm overflow-hidden flex flex-col h-full">
             <div class="aspect-[4/3] w-full overflow-hidden bg-white p-8">
-              <img src="./images/SHOWMANCH_LOGO.png" alt="Show Manch app logo" class="w-full h-full object-contain" onerror="this.style.backgroundColor='#FBF9F4'; console.warn('Failed to load image:', this.getAttribute('src'));">
+              <img src="./images/SHOWMANCH_LOGO.png" alt="Show Manch app logo" class="w-full h-full object-contain" onerror="this.style.backgroundColor=&#39;#FBF9F4&#39;; console.warn(&#39;Failed to load image:&#39;, this.getAttribute(&#39;src&#39;));">
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
               <header class="flex items-center gap-1.5">
-                <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-accent"></span>
                 <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary font-medium">CLIENT</h2>
               </header>
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
@@ -310,13 +320,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Client Card 2 -->
           <!-- COMPONENT: card-elevated -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface/90 border border-light-outline-variant/40 shadow-sm overflow-hidden flex flex-col h-full">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface/90 border border-accent/25 shadow-sm overflow-hidden flex flex-col h-full">
             <div class="aspect-[4/3] w-full overflow-hidden bg-white p-8">
-              <img src="./images/call_karo.png" alt="Call Karo app logo" class="w-full h-full object-contain" onerror="this.style.backgroundColor='#FBF9F4'; console.warn('Failed to load image:', this.getAttribute('src'));">
+              <img src="./images/call_karo.png" alt="Call Karo app logo" class="w-full h-full object-contain" onerror="this.style.backgroundColor=&#39;#FBF9F4&#39;; console.warn(&#39;Failed to load image:&#39;, this.getAttribute(&#39;src&#39;));">
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
               <header class="flex items-center gap-1.5">
-                <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-accent"></span>
                 <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary font-medium">CLIENT</h2>
               </header>
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
@@ -327,23 +337,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Card 3: Freelance -->
           <!-- COMPONENT: card-elevated -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface/90 border border-light-outline-variant/40 shadow-sm overflow-hidden flex flex-col h-full">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface/90 border border-accent/25 shadow-sm overflow-hidden flex flex-col h-full">
             <div class="aspect-[4/3] w-full overflow-hidden grid grid-cols-[1.6fr_1fr] gap-1 bg-neutral-900">
-              <button type="button" onclick="openImageLightbox('./images/nike-sneakers-email.png', 'Nike sneakers launch email creative')" aria-label="View Nike sneakers launch email creative" class="relative w-full h-full overflow-hidden cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
-                <img src="./images/nike-sneakers-email.png" alt="Nike sneakers launch email creative" class="w-full h-full object-cover object-center" onerror="this.style.backgroundColor='#FBF9F4'; console.warn('Failed to load image:', this.getAttribute('src'));">
+              <button type="button" onclick="openImageLightbox(&#39;./images/nike-sneakers-email.png&#39;, &#39;Nike sneakers launch email creative&#39;)" aria-label="View Nike sneakers launch email creative" class="relative w-full h-full overflow-hidden cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <img src="./images/nike-sneakers-email.png" alt="Nike sneakers launch email creative" class="w-full h-full object-cover object-center" onerror="this.style.backgroundColor=&#39;#FBF9F4&#39;; console.warn(&#39;Failed to load image:&#39;, this.getAttribute(&#39;src&#39;));">
               </button>
-              <button type="button" data-video="./videos/anjali-reel.mp4" data-duration="22s" onclick="openReelModal('ANJALI', '3 Jacket Styles', './posters/anjali-reel.jpg', './videos/anjali-reel.mp4', '22s')" data-component-id="card-interactive" aria-label="Play Anjali 3 jacket styles lookbook reel" class="group relative w-full h-full overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
-                <img src="./posters/anjali-reel.jpg" alt="Anjali 3 jacket styles lookbook reel" class="reel-video-layer w-full h-full object-cover" onerror="this.style.backgroundColor='#FBF9F4'; console.warn('Failed to load image:', this.getAttribute('src'));">
+              <button type="button" data-video="./videos/anjali-reel.mp4" data-duration="22s" onclick="openReelModal(&#39;ANJALI&#39;, &#39;3 Jacket Styles&#39;, &#39;./posters/anjali-reel.jpg&#39;, &#39;./videos/anjali-reel.mp4&#39;, &#39;22s&#39;)" data-component-id="card-interactive" aria-label="Play Anjali 3 jacket styles lookbook reel" class="group relative w-full h-full overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <img src="./posters/anjali-reel.jpg" alt="Anjali 3 jacket styles lookbook reel" class="reel-video-layer w-full h-full object-cover" onerror="this.style.backgroundColor=&#39;#FBF9F4&#39;; console.warn(&#39;Failed to load image:&#39;, this.getAttribute(&#39;src&#39;));">
                 <div class="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20 group-hover:opacity-0 transition-opacity duration-state-change z-10">
                   <span class="w-7 h-7 rounded-full bg-light-surface/90 text-light-primary inline-flex items-center justify-center shadow-sm">
-                    <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                    <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
                   </span>
                 </div>
               </button>
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
               <header class="flex items-center gap-1.5">
-                <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-accent"></span>
                 <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary font-medium">FREELANCE</h2>
               </header>
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
@@ -359,14 +369,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Right Portfolio Showcase Column -->
     <section id="work" class="lg:col-span-6 h-full flex flex-col justify-between gap-gutter-lg relative lg:pl-gutter-md">
 
-      <!-- Top-Right Tagline + Sparkle Accent -->
-      <div class="flex justify-between items-center">
-        <span aria-hidden="true" class="text-xl text-light-primary">✦</span>
-        <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-widest text-light-primary font-medium">
-          EASY TO USE
-        </span>
-      </div>
-
       <!-- Center Portfolio Header + 3x2 Smartphone Grid + Right Vertical Rail -->
       <div class="flex items-center justify-between gap-gutter-md my-auto">
 
@@ -378,11 +380,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h2 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface tracking-tight leading-none">UGC</h2>
             <!-- COMPONENT: typography-display-script -->
             <p data-component-id="typography-display-script" data-component-type="typography" data-component-variant="display" data-design-text-token="display-script" class="font-headline italic text-[32px] lg:text-[46px] leading-none text-light-primary -mt-1">Creator Portfolio</p>
-            <p class="font-label text-label-sm uppercase tracking-[0.25em] text-light-on-surface-variant mt-gutter-xs">SHARE  •  CREATE  •  INSPIRE</p>
+            <p class="font-label text-label-sm uppercase tracking-[0.25em] text-accent/90 mt-gutter-xs">SHARE  •  CREATE  •  INSPIRE</p>
           </div>
 
-          <!-- 3x2 Smartphone Mockup Grid (2 cols on mobile) -->
-          <div class="w-full max-w-lg grid grid-cols-2 sm:grid-cols-3 gap-x-gutter-md gap-y-gutter-lg">
+          <!-- Desktop View Switcher (Mobile defaults to Image Accordion) -->
+          <div class="hidden sm:inline-flex items-center gap-1 p-1 rounded-full bg-light-surface-container/80 border border-accent/30" role="group" aria-label="Reel layout view">
+            <button id="viewGridBtn" type="button" onclick="toggleReelView(&#39;grid&#39;)" class="px-gutter-md py-1 rounded-full bg-accent text-light-on-primary font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change">Grid</button>
+            <button id="viewAccordionBtn" type="button" onclick="toggleReelView(&#39;accordion&#39;)" class="px-gutter-md py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change">Accordion</button>
+          </div>
+
+          <!-- 3x2 Smartphone Mockup Grid (Desktop) -->
+          <div id="reelGrid" class="hidden sm:grid w-full max-w-lg grid-cols-2 sm:grid-cols-3 gap-x-gutter-md gap-y-gutter-lg">
 
             <!-- Phone 1 -->
             <!-- COMPONENT: card-interactive -->
@@ -390,9 +398,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <header class="text-center">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface">SHOWMANCH</span>
               </header>
-              <div class="w-full max-w-28 aspect-[9/19] rounded-lg bg-light-primary-container p-gutter-xs flex flex-col relative transition-transform duration-surface-enter ease-surface-enter group-hover:-translate-y-3 group-hover:scale-105 group-hover:shadow-xl group-focus-visible:-translate-y-3 group-focus-visible:scale-105 group-focus-visible:shadow-xl">
+              <div class="w-full max-w-28 aspect-[9/19] rounded-lg bg-light-primary-container ring-1 ring-accent/45 p-gutter-xs flex flex-col relative transition-transform duration-surface-enter ease-surface-enter group-hover:-translate-y-3 group-hover:scale-105 group-hover:shadow-xl group-focus-visible:-translate-y-3 group-focus-visible:scale-105 group-focus-visible:shadow-xl">
                 <div class="w-full h-full rounded-md overflow-hidden relative" style="background-color: #1a1a1a;">
-                  <img src="./posters/27july-reel2.jpg" alt="Show Manch reel: social connect with live events" class="reel-video-layer w-full h-full object-cover" onerror="this.style.backgroundColor='#1a1a1a'; console.warn('Failed to load poster:', this.getAttribute('src'));">
+                  <img src="./posters/27july-reel2.jpg" alt="Show Manch reel: social connect with live events" class="reel-video-layer w-full h-full object-cover" onerror="this.style.backgroundColor=&#39;#1a1a1a&#39;; console.warn(&#39;Failed to load poster:&#39;, this.getAttribute(&#39;src&#39;));">
                   <video class="reel-video" src="./videos/27july-reel2.mp4" poster="./posters/27july-reel2.jpg" muted loop playsinline preload="metadata"></video>
                   <div class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change pointer-events-none absolute inset-0 flex flex-col justify-between z-10">
                     <div class="m-gutter-xs h-0.5 bg-light-inverse-on-surface/30 rounded-full overflow-hidden">
@@ -409,7 +417,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="inline-flex items-center gap-1 text-center">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Social Connect</span>
-                <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full border border-light-outline-variant inline-flex items-center justify-center text-[8px] text-light-on-surface-variant">→</span>
+                <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full border border-accent/50 inline-flex items-center justify-center text-[8px] text-accent">→</span>
               </div>
               <!-- Floating Glass Info Card (Right) -->
               <div class="hidden sm:block pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute left-full ml-3 top-1/2 -translate-y-1/2 w-[220px] rounded-md border border-light-outline-variant bg-light-surface/95 backdrop-blur-md shadow-lg p-3 text-left z-30">
@@ -437,9 +445,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <header class="text-center">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface">SHOWMANCH</span>
               </header>
-              <div class="w-full max-w-28 aspect-[9/19] rounded-lg bg-light-primary-container p-gutter-xs flex flex-col relative transition-transform duration-surface-enter ease-surface-enter group-hover:-translate-y-3 group-hover:scale-105 group-hover:shadow-xl group-focus-visible:-translate-y-3 group-focus-visible:scale-105 group-focus-visible:shadow-xl">
+              <div class="w-full max-w-28 aspect-[9/19] rounded-lg bg-light-primary-container ring-1 ring-accent/45 p-gutter-xs flex flex-col relative transition-transform duration-surface-enter ease-surface-enter group-hover:-translate-y-3 group-hover:scale-105 group-hover:shadow-xl group-focus-visible:-translate-y-3 group-focus-visible:scale-105 group-focus-visible:shadow-xl">
                 <div class="w-full h-full rounded-md overflow-hidden relative" style="background-color: #1a1a1a;">
-                  <img src="./posters/30july-reel1.jpg" alt="Show Manch reel: find nearby music concerts" class="reel-video-layer w-full h-full object-cover" onerror="this.style.backgroundColor='#1a1a1a'; console.warn('Failed to load poster:', this.getAttribute('src'));">
+                  <img src="./posters/30july-reel1.jpg" alt="Show Manch reel: find nearby music concerts" class="reel-video-layer w-full h-full object-cover" onerror="this.style.backgroundColor=&#39;#1a1a1a&#39;; console.warn(&#39;Failed to load poster:&#39;, this.getAttribute(&#39;src&#39;));">
                   <video class="reel-video" src="./videos/30july-reel1.mp4" poster="./posters/30july-reel1.jpg" muted loop playsinline preload="metadata"></video>
                   <div class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change pointer-events-none absolute inset-0 flex flex-col justify-between z-10">
                     <div class="m-gutter-xs h-0.5 bg-light-inverse-on-surface/30 rounded-full overflow-hidden">
@@ -456,7 +464,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="inline-flex items-center gap-1 text-center">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Music Concerts</span>
-                <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full border border-light-outline-variant inline-flex items-center justify-center text-[8px] text-light-on-surface-variant">→</span>
+                <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full border border-accent/50 inline-flex items-center justify-center text-[8px] text-accent">→</span>
               </div>
               <!-- Floating Glass Info Card (Right) -->
               <div class="hidden sm:block pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute left-full ml-3 top-1/2 -translate-y-1/2 w-[220px] rounded-md border border-light-outline-variant bg-light-surface/95 backdrop-blur-md shadow-lg p-3 text-left z-30">
@@ -484,9 +492,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <header class="text-center">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface">SHOWMANCH</span>
               </header>
-              <div class="w-full max-w-28 aspect-[9/19] rounded-lg bg-light-primary-container p-gutter-xs flex flex-col relative transition-transform duration-surface-enter ease-surface-enter group-hover:-translate-y-3 group-hover:scale-105 group-hover:shadow-xl group-focus-visible:-translate-y-3 group-focus-visible:scale-105 group-focus-visible:shadow-xl">
+              <div class="w-full max-w-28 aspect-[9/19] rounded-lg bg-light-primary-container ring-1 ring-accent/45 p-gutter-xs flex flex-col relative transition-transform duration-surface-enter ease-surface-enter group-hover:-translate-y-3 group-hover:scale-105 group-hover:shadow-xl group-focus-visible:-translate-y-3 group-focus-visible:scale-105 group-focus-visible:shadow-xl">
                 <div class="w-full h-full rounded-md overflow-hidden relative" style="background-color: #1a1a1a;">
-                  <img src="./posters/5aug-reel2.jpg" alt="Show Manch reel: bored? discover events and workshops" class="reel-video-layer w-full h-full object-cover" onerror="this.style.backgroundColor='#1a1a1a'; console.warn('Failed to load poster:', this.getAttribute('src'));">
+                  <img src="./posters/5aug-reel2.jpg" alt="Show Manch reel: bored? discover events and workshops" class="reel-video-layer w-full h-full object-cover" onerror="this.style.backgroundColor=&#39;#1a1a1a&#39;; console.warn(&#39;Failed to load poster:&#39;, this.getAttribute(&#39;src&#39;));">
                   <video class="reel-video" src="./videos/5aug-reel2.mp4" poster="./posters/5aug-reel2.jpg" muted loop playsinline preload="metadata"></video>
                   <div class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change pointer-events-none absolute inset-0 flex flex-col justify-between z-10">
                     <div class="m-gutter-xs h-0.5 bg-light-inverse-on-surface/30 rounded-full overflow-hidden">
@@ -503,7 +511,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="inline-flex items-center gap-1 text-center">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Events &amp; Workshops</span>
-                <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full border border-light-outline-variant inline-flex items-center justify-center text-[8px] text-light-on-surface-variant">→</span>
+                <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full border border-accent/50 inline-flex items-center justify-center text-[8px] text-accent">→</span>
               </div>
               <!-- Floating Glass Info Card (Left) -->
               <div class="hidden sm:block pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute right-full mr-3 top-1/2 -translate-y-1/2 w-[220px] rounded-md border border-light-outline-variant bg-light-surface/95 backdrop-blur-md shadow-lg p-3 text-left z-30">
@@ -531,9 +539,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <header class="text-center">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface">SHOWMANCH</span>
               </header>
-              <div class="w-full max-w-28 aspect-[9/19] rounded-lg bg-light-primary-container p-gutter-xs flex flex-col relative transition-transform duration-surface-enter ease-surface-enter group-hover:-translate-y-3 group-hover:scale-105 group-hover:shadow-xl group-focus-visible:-translate-y-3 group-focus-visible:scale-105 group-focus-visible:shadow-xl">
+              <div class="w-full max-w-28 aspect-[9/19] rounded-lg bg-light-primary-container ring-1 ring-accent/45 p-gutter-xs flex flex-col relative transition-transform duration-surface-enter ease-surface-enter group-hover:-translate-y-3 group-hover:scale-105 group-hover:shadow-xl group-focus-visible:-translate-y-3 group-focus-visible:scale-105 group-focus-visible:shadow-xl">
                 <div class="w-full h-full rounded-md overflow-hidden relative" style="background-color: #1a1a1a;">
-                  <img src="./posters/sep21-reel1.jpg" alt="Show Manch reel: never miss a great show" class="reel-video-layer w-full h-full object-cover" onerror="this.style.backgroundColor='#1a1a1a'; console.warn('Failed to load poster:', this.getAttribute('src'));">
+                  <img src="./posters/sep21-reel1.jpg" alt="Show Manch reel: never miss a great show" class="reel-video-layer w-full h-full object-cover" onerror="this.style.backgroundColor=&#39;#1a1a1a&#39;; console.warn(&#39;Failed to load poster:&#39;, this.getAttribute(&#39;src&#39;));">
                   <video class="reel-video" src="./videos/sep21-reel1.mp4" poster="./posters/sep21-reel1.jpg" muted loop playsinline preload="metadata"></video>
                   <div class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change pointer-events-none absolute inset-0 flex flex-col justify-between z-10">
                     <div class="m-gutter-xs h-0.5 bg-light-inverse-on-surface/30 rounded-full overflow-hidden">
@@ -550,7 +558,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="inline-flex items-center gap-1 text-center">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Never Miss A Show</span>
-                <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full border border-light-outline-variant inline-flex items-center justify-center text-[8px] text-light-on-surface-variant">→</span>
+                <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full border border-accent/50 inline-flex items-center justify-center text-[8px] text-accent">→</span>
               </div>
               <!-- Floating Glass Info Card (Right) -->
               <div class="hidden sm:block pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute left-full ml-3 top-1/2 -translate-y-1/2 w-[220px] rounded-md border border-light-outline-variant bg-light-surface/95 backdrop-blur-md shadow-lg p-3 text-left z-30">
@@ -578,9 +586,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <header class="text-center">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface">ANJALI</span>
               </header>
-              <div class="w-full max-w-28 aspect-[9/19] rounded-lg bg-light-primary-container p-gutter-xs flex flex-col relative transition-transform duration-surface-enter ease-surface-enter group-hover:-translate-y-3 group-hover:scale-105 group-hover:shadow-xl group-focus-visible:-translate-y-3 group-focus-visible:scale-105 group-focus-visible:shadow-xl">
+              <div class="w-full max-w-28 aspect-[9/19] rounded-lg bg-light-primary-container ring-1 ring-accent/45 p-gutter-xs flex flex-col relative transition-transform duration-surface-enter ease-surface-enter group-hover:-translate-y-3 group-hover:scale-105 group-hover:shadow-xl group-focus-visible:-translate-y-3 group-focus-visible:scale-105 group-focus-visible:shadow-xl">
                 <div class="w-full h-full rounded-md overflow-hidden relative" style="background-color: #1a1a1a;">
-                  <img src="./posters/anjali-reel.jpg" alt="Anjali reel: 3 jacket styles lookbook" class="reel-video-layer w-full h-full object-cover" onerror="this.style.backgroundColor='#1a1a1a'; console.warn('Failed to load poster:', this.getAttribute('src'));">
+                  <img src="./posters/anjali-reel.jpg" alt="Anjali reel: 3 jacket styles lookbook" class="reel-video-layer w-full h-full object-cover" onerror="this.style.backgroundColor=&#39;#1a1a1a&#39;; console.warn(&#39;Failed to load poster:&#39;, this.getAttribute(&#39;src&#39;));">
                   <video class="reel-video" src="./videos/anjali-reel.mp4" poster="./posters/anjali-reel.jpg" muted loop playsinline preload="metadata"></video>
                   <div class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change pointer-events-none absolute inset-0 flex flex-col justify-between z-10">
                     <div class="m-gutter-xs h-0.5 bg-light-inverse-on-surface/30 rounded-full overflow-hidden">
@@ -597,7 +605,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="inline-flex items-center gap-1 text-center">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">3 Jacket Styles</span>
-                <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full border border-light-outline-variant inline-flex items-center justify-center text-[8px] text-light-on-surface-variant">→</span>
+                <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full border border-accent/50 inline-flex items-center justify-center text-[8px] text-accent">→</span>
               </div>
               <!-- Floating Glass Info Card (Right) -->
               <div class="hidden sm:block pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute left-full ml-3 top-1/2 -translate-y-1/2 w-[220px] rounded-md border border-light-outline-variant bg-light-surface/95 backdrop-blur-md shadow-lg p-3 text-left z-30">
@@ -625,9 +633,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <header class="text-center">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface">SHOWMANCH</span>
               </header>
-              <div class="w-full max-w-28 aspect-[9/19] rounded-lg bg-light-primary-container p-gutter-xs flex flex-col relative transition-transform duration-surface-enter ease-surface-enter group-hover:-translate-y-3 group-hover:scale-105 group-hover:shadow-xl group-focus-visible:-translate-y-3 group-focus-visible:scale-105 group-focus-visible:shadow-xl">
+              <div class="w-full max-w-28 aspect-[9/19] rounded-lg bg-light-primary-container ring-1 ring-accent/45 p-gutter-xs flex flex-col relative transition-transform duration-surface-enter ease-surface-enter group-hover:-translate-y-3 group-hover:scale-105 group-hover:shadow-xl group-focus-visible:-translate-y-3 group-focus-visible:scale-105 group-focus-visible:shadow-xl">
                 <div class="w-full h-full rounded-md overflow-hidden relative" style="background-color: #1a1a1a;">
-                  <img src="./posters/www-final.jpg" alt="Show Manch reel: stand-up comedy on stage" class="reel-video-layer w-full h-full object-cover" onerror="this.style.backgroundColor='#1a1a1a'; console.warn('Failed to load poster:', this.getAttribute('src'));">
+                  <img src="./posters/www-final.jpg" alt="Show Manch reel: stand-up comedy on stage" class="reel-video-layer w-full h-full object-cover" onerror="this.style.backgroundColor=&#39;#1a1a1a&#39;; console.warn(&#39;Failed to load poster:&#39;, this.getAttribute(&#39;src&#39;));">
                   <video class="reel-video" src="./videos/www-final.mp4" poster="./posters/www-final.jpg" muted loop playsinline preload="metadata"></video>
                   <div class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change pointer-events-none absolute inset-0 flex flex-col justify-between z-10">
                     <div class="m-gutter-xs h-0.5 bg-light-inverse-on-surface/30 rounded-full overflow-hidden">
@@ -644,7 +652,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="inline-flex items-center gap-1 text-center">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Stand-Up Comedy</span>
-                <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full border border-light-outline-variant inline-flex items-center justify-center text-[8px] text-light-on-surface-variant">→</span>
+                <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full border border-accent/50 inline-flex items-center justify-center text-[8px] text-accent">→</span>
               </div>
               <!-- Floating Glass Info Card (Left) -->
               <div class="hidden sm:block pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute right-full mr-3 top-1/2 -translate-y-1/2 w-[220px] rounded-md border border-light-outline-variant bg-light-surface/95 backdrop-blur-md shadow-lg p-3 text-left z-30">
@@ -668,13 +676,108 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
 
           </div>
+
+          <!-- Interactive Mobile Reel Image Accordion -->
+          <div id="reelAccordion" class="flex sm:hidden w-full max-w-xl h-[360px] gap-gutter-xs" aria-label="Reel Image Accordion">
+
+            <!-- Accordion Panel 1 -->
+            <button type="button" onclick="handleAccordionClick(this, &#39;SHOWMANCH&#39;, &#39;Social Connect&#39;, &#39;./posters/27july-reel2.jpg&#39;, &#39;./videos/27july-reel2.mp4&#39;, &#39;14s&#39;)" onmouseenter="activateAccordionPanel(this)" class="accordion-panel is-active relative h-full min-w-[44px] rounded-lg overflow-hidden border border-accent/60 bg-light-primary-container text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <img src="./posters/27july-reel2.jpg" alt="Show Manch reel: social connect" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+              <span class="accordion-collapsed-label absolute bottom-3 left-1/2 -translate-x-1/2 font-label text-label-sm text-accent tracking-widest">01</span>
+              <div class="accordion-meta absolute inset-x-0 bottom-0 p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase tracking-widest text-accent">SHOWMANCH · 14s</span>
+                <span class="font-headline text-headline-sm text-white leading-tight">Social Connect</span>
+                <span class="inline-flex items-center gap-1 self-start mt-1 px-2.5 py-1 rounded-full bg-accent text-light-on-primary font-label text-label-sm uppercase tracking-wider whitespace-nowrap">
+                  <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  <span>Play Reel</span>
+                </span>
+              </div>
+            </button>
+
+            <!-- Accordion Panel 2 -->
+            <button type="button" onclick="handleAccordionClick(this, &#39;SHOWMANCH&#39;, &#39;Music Concerts&#39;, &#39;./posters/30july-reel1.jpg&#39;, &#39;./videos/30july-reel1.mp4&#39;, &#39;5s&#39;)" onmouseenter="activateAccordionPanel(this)" class="accordion-panel relative h-full min-w-[44px] rounded-lg overflow-hidden border border-accent/35 bg-light-primary-container text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <img src="./posters/30july-reel1.jpg" alt="Show Manch reel: music concerts" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+              <span class="accordion-collapsed-label absolute bottom-3 left-1/2 -translate-x-1/2 font-label text-label-sm text-accent tracking-widest">02</span>
+              <div class="accordion-meta absolute inset-x-0 bottom-0 p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase tracking-widest text-accent">SHOWMANCH · 5s</span>
+                <span class="font-headline text-headline-sm text-white leading-tight">Music Concerts</span>
+                <span class="inline-flex items-center gap-1 self-start mt-1 px-2.5 py-1 rounded-full bg-accent text-light-on-primary font-label text-label-sm uppercase tracking-wider whitespace-nowrap">
+                  <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  <span>Play Reel</span>
+                </span>
+              </div>
+            </button>
+
+            <!-- Accordion Panel 3 -->
+            <button type="button" onclick="handleAccordionClick(this, &#39;SHOWMANCH&#39;, &#39;Events &amp; Workshops&#39;, &#39;./posters/5aug-reel2.jpg&#39;, &#39;./videos/5aug-reel2.mp4&#39;, &#39;10s&#39;)" onmouseenter="activateAccordionPanel(this)" class="accordion-panel relative h-full min-w-[44px] rounded-lg overflow-hidden border border-accent/35 bg-light-primary-container text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <img src="./posters/5aug-reel2.jpg" alt="Show Manch reel: events and workshops" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+              <span class="accordion-collapsed-label absolute bottom-3 left-1/2 -translate-x-1/2 font-label text-label-sm text-accent tracking-widest">03</span>
+              <div class="accordion-meta absolute inset-x-0 bottom-0 p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase tracking-widest text-accent">SHOWMANCH · 10s</span>
+                <span class="font-headline text-headline-sm text-white leading-tight">Events &amp; Workshops</span>
+                <span class="inline-flex items-center gap-1 self-start mt-1 px-2.5 py-1 rounded-full bg-accent text-light-on-primary font-label text-label-sm uppercase tracking-wider whitespace-nowrap">
+                  <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  <span>Play Reel</span>
+                </span>
+              </div>
+            </button>
+
+            <!-- Accordion Panel 4 -->
+            <button type="button" onclick="handleAccordionClick(this, &#39;SHOWMANCH&#39;, &#39;Never Miss A Show&#39;, &#39;./posters/sep21-reel1.jpg&#39;, &#39;./videos/sep21-reel1.mp4&#39;, &#39;10s&#39;)" onmouseenter="activateAccordionPanel(this)" class="accordion-panel relative h-full min-w-[44px] rounded-lg overflow-hidden border border-accent/35 bg-light-primary-container text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <img src="./posters/sep21-reel1.jpg" alt="Show Manch reel: never miss a show" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+              <span class="accordion-collapsed-label absolute bottom-3 left-1/2 -translate-x-1/2 font-label text-label-sm text-accent tracking-widest">04</span>
+              <div class="accordion-meta absolute inset-x-0 bottom-0 p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase tracking-widest text-accent">SHOWMANCH · 10s</span>
+                <span class="font-headline text-headline-sm text-white leading-tight">Never Miss A Show</span>
+                <span class="inline-flex items-center gap-1 self-start mt-1 px-2.5 py-1 rounded-full bg-accent text-light-on-primary font-label text-label-sm uppercase tracking-wider whitespace-nowrap">
+                  <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  <span>Play Reel</span>
+                </span>
+              </div>
+            </button>
+
+            <!-- Accordion Panel 5 -->
+            <button type="button" onclick="handleAccordionClick(this, &#39;ANJALI&#39;, &#39;3 Jacket Styles&#39;, &#39;./posters/anjali-reel.jpg&#39;, &#39;./videos/anjali-reel.mp4&#39;, &#39;22s&#39;)" onmouseenter="activateAccordionPanel(this)" class="accordion-panel relative h-full min-w-[44px] rounded-lg overflow-hidden border border-accent/35 bg-light-primary-container text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <img src="./posters/anjali-reel.jpg" alt="Anjali reel: 3 jacket styles" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+              <span class="accordion-collapsed-label absolute bottom-3 left-1/2 -translate-x-1/2 font-label text-label-sm text-accent tracking-widest">05</span>
+              <div class="accordion-meta absolute inset-x-0 bottom-0 p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase tracking-widest text-accent">ANJALI · 22s</span>
+                <span class="font-headline text-headline-sm text-white leading-tight">3 Jacket Styles</span>
+                <span class="inline-flex items-center gap-1 self-start mt-1 px-2.5 py-1 rounded-full bg-accent text-light-on-primary font-label text-label-sm uppercase tracking-wider whitespace-nowrap">
+                  <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  <span>Play Reel</span>
+                </span>
+              </div>
+            </button>
+
+            <!-- Accordion Panel 6 -->
+            <button type="button" onclick="handleAccordionClick(this, &#39;SHOWMANCH&#39;, &#39;Stand-Up Comedy&#39;, &#39;./posters/www-final.jpg&#39;, &#39;./videos/www-final.mp4&#39;, &#39;21s&#39;)" onmouseenter="activateAccordionPanel(this)" class="accordion-panel relative h-full min-w-[44px] rounded-lg overflow-hidden border border-accent/35 bg-light-primary-container text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <img src="./posters/www-final.jpg" alt="Show Manch reel: stand-up comedy" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+              <span class="accordion-collapsed-label absolute bottom-3 left-1/2 -translate-x-1/2 font-label text-label-sm text-accent tracking-widest">06</span>
+              <div class="accordion-meta absolute inset-x-0 bottom-0 p-gutter-md flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase tracking-widest text-accent">SHOWMANCH · 21s</span>
+                <span class="font-headline text-headline-sm text-white leading-tight">Stand-Up Comedy</span>
+                <span class="inline-flex items-center gap-1 self-start mt-1 px-2.5 py-1 rounded-full bg-accent text-light-on-primary font-label text-label-sm uppercase tracking-wider whitespace-nowrap">
+                  <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                  <span>Play Reel</span>
+                </span>
+              </div>
+            </button>
+
+          </div>
         </div>
 
         <!-- Right-Edge Vertical Handle with Thin Hairlines -->
         <aside class="hidden sm:flex flex-col items-center justify-center gap-gutter-md shrink-0">
-          <div class="w-px h-16 bg-light-outline-variant"></div>
+          <div class="w-px h-16 bg-accent/50"></div>
           <span data-design-text-token="label-sm" class="vertical-rail-text font-label text-label-sm uppercase tracking-widest text-light-primary font-medium select-none">VIKAS BAGHEL</span>
-          <div class="w-px h-16 bg-light-outline-variant"></div>
+          <div class="w-px h-16 bg-accent/50"></div>
         </aside>
 
       </div>
@@ -732,12 +835,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Image Lightbox Modal -->
   <div id="imageLightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-black/80 backdrop-blur-sm" onclick="if (event.target === this) closeImageLightbox()">
-    <div class="relative max-w-6xl w-full max-h-[90vh] flex flex-col items-center">
+    <div class="relative max-w-6xl w-full max-h-[921px] flex flex-col items-center" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
       <button type="button" aria-label="Close image preview" onclick="closeImageLightbox()" class="self-end mb-gutter-xs inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface shadow-md transition-colors duration-state-change hover:bg-light-surface-container">
         <span class="material-symbols-outlined text-title-md">close</span>
       </button>
-      <img id="lightboxImage" src="" alt="" class="max-w-full max-h-[82vh] object-contain rounded-md shadow-2xl bg-light-surface">
+      <img id="lightboxImage" src alt class="max-w-full max-h-[839px] object-contain rounded-md shadow-2xl bg-light-surface" data-stitch-vh="max-h-[839px]===max-h-[82vh]">
       <p id="lightboxCaption" class="mt-gutter-xs font-label text-label-sm uppercase tracking-widest text-white text-center"></p>
+    </div>
+  </div>
+
+  <!-- About Vikas Baghel Modal -->
+  <div id="aboutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" onclick="if (event.target === this) closeAboutModal()">
+    <div class="relative max-w-lg w-full rounded-lg bg-light-surface text-light-on-surface border border-accent/45 shadow-2xl p-gutter-xl flex flex-col gap-gutter-md text-left">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-accent shrink-0 bg-light-surface-container">
+            <img src="./images/vikas-portrait.png" alt="Vikas Baghel portrait" class="w-full h-full object-cover scale-110" style="object-position: center 30%;">
+          </div>
+          <div class="min-w-0">
+            <span class="font-label text-label-sm uppercase tracking-widest text-accent block">About Vikas Baghel</span>
+            <h3 id="aboutModalTitle" class="font-headline text-headline-sm text-light-on-surface leading-tight">AI Gen Ads &amp; Performance</h3>
+          </div>
+        </div>
+        <button type="button" aria-label="Close about dialog" onclick="closeAboutModal()" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-accent/40 bg-light-surface-container text-light-on-surface transition-colors duration-state-change hover:bg-accent hover:text-light-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant leading-relaxed">
+        <p class="text-pretty">
+          I&#39;m Vikas, and I started out running social media and paid ads for local brands in Pune. Then I discovered generative AI, and everything changed.
+        </p>
+        <p class="text-pretty">
+          Now I use <span class="text-light-on-surface font-medium">Higgsfield</span>, <span class="text-light-on-surface font-medium">Midjourney</span>, <span class="text-light-on-surface font-medium">Magnific</span>, and <span class="text-light-on-surface font-medium">Google Flow</span> to turn a product&#39;s story into cinematic ads, and <span class="text-light-on-surface font-medium">Meta Ads</span>, <span class="text-light-on-surface font-medium">GA4</span>, and <span class="text-light-on-surface font-medium">HubSpot</span> to make sure they perform.
+        </p>
+      </div>
+
+      <blockquote class="rounded-md bg-light-secondary/40 border border-accent/45 px-gutter-md py-gutter-sm">
+        <p class="font-headline italic text-base text-accent leading-snug">
+          “I don&#39;t just make ads that look good. I make ads that convert.”
+        </p>
+      </blockquote>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;cc=vikasbaghel7070@gmail.com" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-2 rounded-full bg-accent text-light-on-primary font-label text-label-sm font-medium uppercase tracking-wider hover:bg-light-surface-container hover:text-accent border border-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md">mail</span>
+          <span>Email Vikas</span>
+        </a>
+        <button id="aboutCallBtn" type="button" onclick="revealPhoneNumber(this)" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-2 rounded-full border border-accent/50 text-light-on-surface font-label text-label-sm uppercase tracking-wider hover:border-accent hover:text-accent transition-colors duration-state-change tabular-nums">
+          <span class="material-symbols-outlined text-body-md text-accent">call</span>
+          <span id="aboutCallLabel">Call</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -815,8 +964,80 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('lightboxImage').removeAttribute('src');
     }
 
+    function openAboutModal() {
+      var label = document.getElementById('aboutCallLabel');
+      if (label) label.textContent = 'Call';
+      document.getElementById('aboutModal').classList.remove('hidden');
+    }
+
+    function closeAboutModal() {
+      document.getElementById('aboutModal').classList.add('hidden');
+    }
+
+    function revealPhoneNumber(btn) {
+      var label = document.getElementById('aboutCallLabel');
+      if (label) {
+        label.textContent = '+91-9356595316';
+      }
+      if (btn) {
+        btn.setAttribute('aria-label', 'Phone number +91-9356595316');
+      }
+    }
+
+    function toggleReelView(mode) {
+      var grid = document.getElementById('reelGrid');
+      var acc = document.getElementById('reelAccordion');
+      var gridBtn = document.getElementById('viewGridBtn');
+      var accBtn = document.getElementById('viewAccordionBtn');
+      if (!grid || !acc) return;
+
+      if (mode === 'accordion') {
+        grid.classList.remove('sm:grid');
+        grid.classList.add('hidden');
+        acc.classList.remove('sm:hidden');
+        acc.classList.add('flex');
+        if (accBtn) {
+          accBtn.className = 'px-gutter-md py-1 rounded-full bg-accent text-light-on-primary font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change';
+        }
+        if (gridBtn) {
+          gridBtn.className = 'px-gutter-md py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change';
+        }
+      } else {
+        acc.classList.add('sm:hidden');
+        grid.classList.add('sm:grid');
+        if (gridBtn) {
+          gridBtn.className = 'px-gutter-md py-1 rounded-full bg-accent text-light-on-primary font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change';
+        }
+        if (accBtn) {
+          accBtn.className = 'px-gutter-md py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change';
+        }
+      }
+    }
+
+    function activateAccordionPanel(panel) {
+      var acc = document.getElementById('reelAccordion');
+      if (!acc || !panel) return;
+      acc.querySelectorAll('.accordion-panel').forEach(function (el) {
+        el.classList.remove('is-active', 'border-accent/60');
+        el.classList.add('border-accent/35');
+      });
+      panel.classList.add('is-active', 'border-accent/60');
+      panel.classList.remove('border-accent/35');
+    }
+
+    function handleAccordionClick(panel, brand, title, imgSrc, videoSrc, duration) {
+      if (!panel.classList.contains('is-active')) {
+        activateAccordionPanel(panel);
+        return;
+      }
+      openReelModal(brand, title, imgSrc, videoSrc, duration);
+    }
+
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
+        if (!document.getElementById('aboutModal').classList.contains('hidden')) {
+          closeAboutModal();
+        }
         if (!document.getElementById('imageLightbox').classList.contains('hidden')) {
           closeImageLightbox();
         }
